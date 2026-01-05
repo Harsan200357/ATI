@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Marks - SLIATE-Jaffna</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-blue-900 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/dashboard" class="flex items-center space-x-2">
+                        <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"></path>
+                        </svg>
+                        <span class="text-xl font-bold">SLIATE-Jaffna</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/dashboard" class="text-sm hover:underline">Dashboard</a>
+                    <span class="text-sm" sec:authentication="name"></span>
+                    <form th:action="@{/logout}" method="post" class="inline">
+                        <button type="submit" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-sm">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-6">
+            <a href="/dashboard" class="text-blue-600 hover:underline">← Back to Dashboard</a>
+        </div>
+
+        <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Student Information</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <p class="text-sm text-gray-600">Name:</p>
+                    <p class="font-semibold" th:text="${student.name}"></p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Registration Number:</p>
+                    <p class="font-semibold" th:text="${student.registrationNumber}"></p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Department:</p>
+                    <p class="font-semibold" th:text="${student.department}"></p>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${marks == null}" class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded">
+            No marks recorded for this student yet.
+        </div>
+
+        <div th:if="${marks != null}" class="bg-white shadow-md rounded-lg overflow-hidden">
+            <div class="px-6 py-4 bg-purple-900 text-white">
+                <h2 class="text-xl font-bold">Academic Performance</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Subject</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Marks</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Grade</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Grade Point</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Computer Science</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${marks.computerScience}"></td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span th:text="${gradeService.calculateGrade(marks.computerScience)}"
+                                      th:classappend="${gradeService.getGradeColor(gradeService.calculateGrade(marks.computerScience))}"
+                                      class="px-2 py-1 rounded text-xs font-semibold"></span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" 
+                                th:text="${gradeService.getGradePoint(gradeService.calculateGrade(marks.computerScience))}"></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Computer Networks</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${marks.computerNetworks}"></td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span th:text="${gradeService.calculateGrade(marks.computerNetworks)}"
+                                      th:classappend="${gradeService.getGradeColor(gradeService.calculateGrade(marks.computerNetworks))}"
+                                      class="px-2 py-1 rounded text-xs font-semibold"></span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" 
+                                th:text="${gradeService.getGradePoint(gradeService.calculateGrade(marks.computerNetworks))}"></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">IM & IS</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${marks.imAndIs}"></td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span th:text="${gradeService.calculateGrade(marks.imAndIs)}"
+                                      th:classappend="${gradeService.getGradeColor(gradeService.calculateGrade(marks.imAndIs))}"
+                                      class="px-2 py-1 rounded text-xs font-semibold"></span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" 
+                                th:text="${gradeService.getGradePoint(gradeService.calculateGrade(marks.imAndIs))}"></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Visual Application Programming</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${marks.visualApplicationProgramming}"></td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span th:text="${gradeService.calculateGrade(marks.visualApplicationProgramming)}"
+                                      th:classappend="${gradeService.getGradeColor(gradeService.calculateGrade(marks.visualApplicationProgramming))}"
+                                      class="px-2 py-1 rounded text-xs font-semibold"></span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" 
+                                th:text="${gradeService.getGradePoint(gradeService.calculateGrade(marks.visualApplicationProgramming))}"></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Web Development</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${marks.webDevelopment}"></td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span th:text="${gradeService.calculateGrade(marks.webDevelopment)}"
+                                      th:classappend="${gradeService.getGradeColor(gradeService.calculateGrade(marks.webDevelopment))}"
+                                      class="px-2 py-1 rounded text-xs font-semibold"></span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" 
+                                th:text="${gradeService.getGradePoint(gradeService.calculateGrade(marks.webDevelopment))}"></td>
+                        </tr>
+                        <tr class="bg-blue-50 font-bold">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">GPA (Grade Point Average)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" colspan="3">
+                                <span class="text-2xl text-blue-900" th:text="${#numbers.formatDecimal(gpa, 1, 2)}"></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
